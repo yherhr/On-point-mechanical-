@@ -1,0 +1,15 @@
+// Cloudflare Worker "opm": serves dist/ as static files at onpointmechanical.com.au.
+// The name must match the Worker's name in the Cloudflare dashboard or the build fails.
+{
+  "name": "opm",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    // Serve the styled 404.html, with a 404 status, for any address that does not exist.
+    "not_found_handling": "404-page"
+    // html_handling stays at its default: canonicals and the sitemap are extensionless
+    // (/services/logbook-servicing) and the default serves those and redirects .html to them.
+  },
+  // Lets Cloudflare build a preview for every branch other than main.
+  "previews": {}
+}

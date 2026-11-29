@@ -1,0 +1,51 @@
+/* On Point blog. Written by tools/blog/build.py; edit it there, not here.
+   Only what the main stylesheet does not already cover. */
+.post{max-width:72ch}
+.post>*:first-child{margin-top:0}
+.post p,.post li{color:#D6D6D6}
+.post h2{font-size:clamp(15px,1.7vw,19px);line-height:1.4;margin:2.4em 0 .9em;color:var(--white)}
+.post h3{font-size:18.5px;margin:1.9em 0 .6em}
+.post a{color:var(--white);text-decoration:none;border-bottom:1px solid var(--orange);transition:color .16s}
+.post a:hover{color:var(--orange)}
+.post strong{color:var(--white);font-weight:600}
+.post ul,.post ol{margin:.4em 0 1.3em;padding-left:1.25em}
+.post li{margin:.35em 0;padding-left:.2em}
+.post ul li::marker{color:var(--orange)}
+.post ol li::marker{font-family:var(--mono);font-size:.82em;color:var(--orange)}
+.post blockquote{margin:1.6em 0;padding:.1em 0 .1em 1.2em;border-left:2px solid var(--orange)}
+.post blockquote p{color:var(--white);font-size:1.06em}
+.post hr{border:0;border-top:1px solid var(--line);margin:2.4em 0}
+.post figure{margin:2em 0}
+.post figure img{width:100%;height:auto;background:#000}
+.post figcaption{margin-top:12px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--steel)}
+.post code{font-family:var(--mono);font-size:.88em}
+.post pre{overflow-x:auto;padding:16px 18px;background:var(--carbon);border:1px solid var(--line);font-size:14px}
+.post .tablewrap{overflow-x:auto;margin:1.6em 0;border:1px solid var(--line)}
+.post table{width:100%;min-width:30rem;border-collapse:collapse;font-size:15px}
+.post th,.post td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line);color:#D6D6D6}
+.post thead th{font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--steel);background:var(--carbon)}
+.post tr:last-child>*{border-bottom:0}
+.post__lead{margin:0 0 clamp(30px,4vw,48px)}
+.post__lead img{width:100%;height:auto;background:#000}
+.phero--post{padding-bottom:clamp(30px,4vw,48px);border-bottom:1px solid var(--line)}
+.phero--post h1{max-width:30ch}
+.post-rows{border-top:1px solid var(--line);max-width:1000px}
+.post-row{display:grid;grid-template-columns:9rem minmax(0,1fr) 28px;gap:8px clamp(18px,3vw,40px);align-items:baseline;padding:26px 6px;border-bottom:1px solid var(--line);text-decoration:none;transition:background .18s,padding .18s}
+.post-row:hover{background:var(--carbon);padding-left:16px}
+.post-row time{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--steel)}
+.post-row:hover time{color:var(--orange)}
+.post-row h3{font-size:clamp(17px,1.7vw,20px);margin-bottom:6px}
+.post-row p{font-size:15px;color:var(--dim);margin:0}
+.post-row .arr{width:20px;height:20px;color:var(--steel);align-self:center;transition:transform .18s,color .18s}
+.post-row:hover .arr{color:var(--orange);transform:translateX(4px)}
+.recent{margin-top:clamp(44px,5vw,64px);max-width:72ch;border-top:1px solid var(--line)}
+.recent h2{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:var(--steel);margin:22px 0 10px}
+.recent ul{list-style:none;margin:0;padding:0}
+.recent li{border-bottom:1px solid var(--line)}
+.recent a{display:block;padding:14px 0;text-decoration:none;font-weight:600;color:#CFCFCF;transition:color .16s}
+.recent a:hover{color:var(--orange)}
+@media (max-width:640px){
+  .post-row{grid-template-columns:minmax(0,1fr) 22px}
+  .post-row time,.post-row div{grid-column:1}
+  .post-row .arr{grid-column:2;grid-row:1/span 2}
+}
