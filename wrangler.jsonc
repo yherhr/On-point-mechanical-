@@ -11,5 +11,9 @@
     // (/services/logbook-servicing) and the default serves those and redirects .html to them.
   },
   // Lets Cloudflare build a preview for every branch other than main.
-  "previews": {}
+  "previews": {},
+  // Gives each branch preview its own workers.dev address
+  // (https://<branch>-opm.krausemax44.workers.dev). Without it, previews build but
+  // have no URL, and the blog task has no link to send Blake for approval.
+  "preview_urls": true
 }
