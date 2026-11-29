@@ -24,7 +24,7 @@ It only takes one cell over Mittagong or Bowral on a Friday afternoon.
 Make sure it is safe to drive, then record everything before anything gets cleaned or fixed. The order matters.
 
 1. **Check the glass and lights.** The RACV points out that [a broken windscreen or light can make a car unroadworthy](https://www.racv.com.au/royalauto/living/community/car-hail-storm-damage.html). If either is cracked, sort that before the dents.
-2. **Photograph it before you wash it.** Good light, several angles, wide shots and close-ups. A dirty car hides nothing; a wet one hides a lot.
+2. **Photograph it before you wash it.** Good light, several angles, wide shots and close-ups.
 3. **Write down the date, the rough time and where the car was parked.** Note any warning that was out. If there are still hailstones on the ground, photograph those too.
 4. **Do not start repairs.** If you might claim, talk to your insurer first.
 5. **Get it assessed.** Dents you can see are rarely all of them.
