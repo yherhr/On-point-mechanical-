@@ -1,106 +1,56 @@
-# On Point Mechanical & PDR — website
+# On Point Mechanical & PDR — onpointmechanical.com.au
 
-Static site. Source in `gen/`, generated site in `docs/`.
+Static site for On Point Mechanical & PDR, 82 Main Street, Mittagong NSW 2575. Built and managed by Max K Media.
 
-**This repository is currently a DRAFT PREVIEW.** Every page carries
-`noindex,nofollow` and `robots.txt` disallows everything, so the GitHub Pages
-preview cannot be indexed or compete with the live site. See *Go-live* below.
+`dist/` is the website exactly as served. It was mirrored from the live site on 29 November 2026 (the 16 September 2026 build) and checked byte-for-byte against the origin. The Cloudflare Worker `opm` serves it (settings in `wrangler.jsonc`).
+
+- Every push to `main` publishes to onpointmechanical.com.au.
+- Every other branch gets a preview at `https://<branch-with-slashes-as-hyphens>-opm.krausemax44.workers.dev`.
+
+## Writing a blog post
+
+Add a file to `content/blog/` named `YYYY-MM-DD-short-title.md`. The part after the date becomes the address, so `2026-12-01-hail-repair-insurance.md` is published at `/blog/hail-repair-insurance`.
 
 ```
-gen/data.py    ← every piece of copy, contact detail and town. Edit this.
-gen/build.py   ← structure, CSS, JS. Edit only for layout/behaviour changes.
-gen/brand/     ← assets derived from the supplied logo artwork
-gen/img/       ← drop real photos here (filenames in PHOTOS-NEEDED.md)
-docs/          ← generated output. GitHub Pages serves this. Do not hand-edit.
+---
+title: Is hail repair worth claiming on insurance?
+description: One or two sentences, 70 to 160 characters. Shown on the blog's front page and in search results.
+date: 2026-12-01
+---
+
+The post, in Markdown.
+
+## Headings start at two hashes
+
+Link to pages on this site from the root and without .html, [like this](/services/hail-damage-repair).
+
+![What the picture shows](/assets/img/working-pdr-1600x1000.7fca712c.jpg "An optional caption")
 ```
 
-Anything you change in `docs/` is destroyed on the next build. Change `gen/`
-and rebuild.
+Then run `python3 tools/blog/build.py` and commit the Markdown along with everything the build changed in `dist/`. It needs Python 3.10 or newer and `pip install -r tools/blog/requirements.txt`.
 
-## Publishing
+- Optional lines: `updated:`, `seo_title:` (a shorter title for search results; the whole title including ` | On Point` should be 65 characters or fewer), and `image:` with `image_alt:` for a picture at the top that is also used when the post is shared.
+- Photos already on the site, and what each one actually shows, are listed in `content/blog/_photos.md`. New pictures go in `dist/images/blog/`: upright JPEG, PNG or WebP, no wider than 1600 pixels, a descriptive lower-case hyphenated name, and never reuse a name (they are cached for a week).
+- Do not rename a post's file once it is published. The address would change.
+- The words on the blog's front page live in `content/blog/_index.md`.
+- `python3 tools/blog/build.py --check` changes nothing and fails if `dist/` is out of date with the Markdown.
+- No emoji or star symbols. The build refuses them.
 
-Push this repo, then **Settings → Pages → Source: Deploy from a branch →
-`main` / `/docs`**. Nothing else to configure — `docs/` is committed, so there
-is no build step and no Actions workflow to maintain.
+What the build touches: `dist/blog.html`, `dist/blog/*`, `dist/assets/blog.<hash>.css`, `dist/sitemap.xml`, and the footer of every page (a Blog link after "Common questions"). It borrows the header, footer, related-services strip and business schema from `dist/faq.html` and the "Book it in" band from `dist/index.html`, so it follows the site if those change.
 
-```bash
-git init -b main
-git add -A && git commit -m "On Point Mechanical & PDR — draft site"
-git remote add origin git@github.com:yherhr/OnPoint-Mechanical.git
-git push -u origin main
-```
+The Blog link is deliberately **not** in the header navigation: it is full at desktop widths, and an eleventh link pushes the phone button off-screen between 1281 and 1440 pixels.
 
-The preview lands at `https://yherhr.github.io/OnPoint-Mechanical/`.
+While there are no posts, `/blog` carries `noindex` and stays out of the sitemap.
 
-## Rebuilding
+## Editing the rest of the site
 
-```bash
-pip install pillow potracer playwright && playwright install chromium
-python3 gen/build.py
-git add -A && git commit -m "rebuild" && git push
-```
+There is no generator in this repository. The original generator (`gen/data.py`, `gen/build.py`) produced the September build, but the copy committed here before 29 November was an older August draft, so it was removed rather than left to overwrite the live site by accident. It is in this repository's history (commit `99d0cd0`) if needed. Until the September generator is committed, edit pages in `dist/` directly and carefully:
 
-21 pages + a 404, favicons, sitemap and robots, written to `docs/`.
+- Internal links and assets are depth-relative (`./contact` at the top level, `../contact` one folder down). Addresses are extensionless; Cloudflare serves `/contact` from `contact.html` and redirects `.html` addresses to them.
+- Files in `dist/assets/` carry a content hash in their name and are cached for a year. If you change one, give it a new name and update every page that refers to it.
+- `404.html` is fully self-contained on purpose.
+- `dist/_headers` and `dist/_redirects` were recreated from what the live site returned. The CSP is report-only.
 
-## Paths
+## Business details (from the site)
 
-Every internal link and asset is **depth-relative**, so the same build works at
-a domain root, under a GitHub Pages repo prefix, and off the local filesystem
-with no configuration.
-
-`404.html` is fully self-contained — inline styles, inline mark, no external
-assets at all. A 404 is served from arbitrary depths and, on a project site,
-from under a repo prefix, so it can rely on neither depth-relative nor
-root-relative paths. The only thing needing a base path is the home link, and a
-three-line script derives that from the URL.
-
-## Brand assets
-
-Everything visual derives from the logo artwork the client supplied:
-
-| Asset | How it was made |
-|---|---|
-| `gen/brand/ute-path.txt` | Ute silhouette vectorised from the logo with potrace, embedded as one SVG path. Used in the hero, emblem, favicons and photo placeholders. |
-| `gen/brand/logo-full.png` | Full lockup, trimmed, background alpha-keyed so it sits on any dark surface. Footer, contact page, share card. |
-| Emblem / favicons | Shield bracket + ute drawn in SVG, rasterised through headless Chromium at 3x, downsampled. |
-
-Palette — **black `#070707` · orange `#D86B2A` · bracket grey `#737373` ·
-white**. Type is Michroma (matches the logo's squared letterforms), Barlow for
-body, JetBrains Mono for data.
-
-Michroma is a very wide face. The type scale is tuned for it and headline line
-breaks are hand-set — if you change a heading, keep the lines short.
-
-## Before go-live
-
-1. **Photos** — done. All slots carry real photos from the shoot. `gen/img/`
-   holds 2400px masters; the build crops, resizes and optimises them into
-   `docs/assets/img/` (197MB of camera files down to 3.2MB of derivatives).
-   See `PHOTOS-NEEDED.md` for how cropping, plate redaction and the dormant
-   before/after slider work, plus the three shots still worth capturing.
-2. **Form** — create a free Web3Forms key against `blake@onpointmechanicalpdr.com`,
-   paste into `WEB3FORMS_KEY` in `gen/data.py`, rebuild, send a test. Left blank
-   the form falls back to a pre-filled `mailto:`.
-3. **Confirm with Blake** — opening hours, the Instagram handle, whether the
-   mobile on the logo (0427 036 611) is current, and whether they hold AUVIS
-   authorisation for pink slips. The site currently states they do not do them.
-4. **Listings** — `LOCAL-SEO-BRIEF.md` covers the stale Moss Vale address still
-   sitting on Google, Facebook, Instagram and Birdeye. Hand it to Blake as-is.
-
-## Go-live
-
-1. Set `DRAFT = False` in `gen/data.py`. This removes `noindex` from all
-   21 pages and restores a permissive `robots.txt`.
-2. Confirm `SITE` in `gen/data.py` matches the live origin — it drives
-   canonicals, `og:url` and the sitemap.
-3. Rebuild, commit, push.
-4. Add `docs/CNAME` containing `onpointmechanical.com.au`, point DNS at GitHub,
-   and tick *Enforce HTTPS* once the certificate issues. Note that adding a
-   CNAME moves the site off the `/OnPoint-Mechanical/` preview path.
-5. Submit `https://onpointmechanical.com.au/sitemap.xml` in Search Console.
-
-**Migrating from the existing site:** crawl the current
-`onpointmechanical.com.au` first and map every live URL to its new equivalent.
-Any path that changes needs a 301, and **GitHub Pages cannot issue redirects** —
-so either keep the old paths identical or host on Cloudflare Pages, where a
-`_redirects` file handles it.
+On Point Mechanical & PDR · 82 Main Street, Mittagong NSW 2575 · (02) 4861 7953 · 0427 036 611 · blake@onpointmechanicalpdr.com · NSW repairer licence MVRL64232 · Monday to Friday 8:00am to 4:30pm, Saturday by appointment. Pink slips are not offered at the moment.
