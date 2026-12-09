@@ -51,6 +51,20 @@ There is no generator in this repository. The original generator (`gen/data.py`,
 - `404.html` is fully self-contained on purpose.
 - `dist/_headers` and `dist/_redirects` were recreated from what the live site returned. The CSP is report-only.
 
+## Gift cards
+
+`/gift-cards` sells On Point gift cards through Gift Up! (giftup.com), paid into Blake's own Stripe account. Dollar amounts only, no expiry.
+
+- **Turning on online checkout:** in `dist/gift-cards.html`, replace everything inside `<div class="gc-slot">` (marked `GIFT UP CHECKOUT`) with the embed snippet from the Gift Up! dashboard, pasted exactly as generated. Until then the slot asks people to ring or use the form.
+- When the snippet goes in, add Gift Up's script and frame hosts to the CSP in `dist/_headers` (it is report-only, so nothing breaks before then).
+- In Gift Up!: currency AUD, gift card expiry **never** (the site says the cards never expire), and upload `brand/gift-card/opm-gift-card-2304x1536.png` (plus the Christmas version if wanted). Gift Up asks for 3:2, at least 1152 x 768.
+- Australian gift card law: at least 3 years' validity, expiry shown, and no fees after purchase. A fee at checkout is allowed.
+- The home page Christmas band is the `<section class="xmas">` straight after the hero in `dist/index.html`. Delete that section after Christmas; its CSS can stay.
+
+## Enquire links
+
+`contact?package=<slug>#bookForm` preselects the `<option data-slug="<slug>">` in the enquiry form, so Blake's email names it (Web3Forms sends every named field). `gift-card` is the first; pricing-page Enquire buttons will use the same mechanism. An option's `data-hint` replaces the message box placeholder.
+
 ## Business details (from the site)
 
 On Point Mechanical & PDR · 82 Main Street, Mittagong NSW 2575 · (02) 4861 7953 · 0427 036 611 · blake@onpointmechanicalpdr.com · NSW repairer licence MVRL64232 · Monday to Friday 8:00am to 4:30pm, Saturday by appointment. Pink slips are not offered at the moment.
