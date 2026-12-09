@@ -507,3 +507,75 @@ p:last-child{margin-bottom:0}
   .hdr,.ftr,.cta,.board__ctl,.btn-row{display:none}
   body{background:#fff;color:#000}
 }
+
+/* ══ christmas gift card band (home) ═══════════════════════════════════
+   Night over the Highlands: Santa drives the shop's orange ute (the logo
+   silhouette), three reindeer out front. Snow stays inside the picture —
+   a flake over the paragraph on a phone reads as a typo.                */
+.xmas{position:relative;overflow:hidden;
+  background:radial-gradient(120% 140% at 82% 0%,#1b2131 0%,#0d1018 46%,#070707 100%);
+  border-bottom:1px solid var(--line);padding:clamp(48px,6vw,84px) 0}
+.xmas__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);
+  gap:clamp(28px,4vw,60px);align-items:center}
+.xmas__eyebrow{display:inline-flex;align-items:center;gap:9px}
+.xmas__eyebrow .ic{width:13px;height:13px}
+.xmas h2{margin-bottom:22px}
+.xmas h2 em{font-style:normal;color:var(--orange)}
+.xmas .btn-row{margin-top:28px}
+.xmas__scene{position:relative}
+.xmas__scene svg{position:relative;width:100%;height:auto}
+.xmas__snow{position:absolute;inset:0 0 20% 0;pointer-events:none;opacity:.5;z-index:1;
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 55%,transparent 80%);
+          mask-image:radial-gradient(ellipse at center,#000 55%,transparent 80%);
+  background-image:radial-gradient(1.6px 1.6px at 20px 30px,#fff 50%,transparent 51%),
+    radial-gradient(1.2px 1.2px at 90px 120px,#fff 50%,transparent 51%),
+    radial-gradient(2px 2px at 160px 60px,#fff 50%,transparent 51%),
+    radial-gradient(1.3px 1.3px at 230px 170px,#fff 50%,transparent 51%),
+    radial-gradient(1.8px 1.8px at 60px 200px,#fff 50%,transparent 51%);
+  background-size:260px 240px;animation:xm-snow 22s linear infinite}
+.xmas__scene .xm-team{animation:xm-float 5s ease-in-out infinite}
+.xmas__scene .xm-wheel{transform-box:fill-box;transform-origin:center;animation:xm-spin 1.6s linear infinite}
+.xmas__scene .xm-wave{transform-box:fill-box;transform-origin:100% 100%;animation:xm-wave 1.4s ease-in-out infinite}
+.xmas__scene .xm-twinkle path{transform-box:fill-box;transform-origin:center;
+  animation:xm-twinkle 2.6s ease-in-out infinite}
+.xmas__scene .xm-twinkle path:nth-child(2){animation-delay:.6s}
+.xmas__scene .xm-twinkle path:nth-child(3){animation-delay:1.2s}
+.xmas__scene .xm-twinkle path:nth-child(4){animation-delay:1.8s}
+.xmas__scene .xm-twinkle path:nth-child(5){animation-delay:2.2s}
+@keyframes xm-snow{from{background-position:0 0}to{background-position:60px 240px}}
+@keyframes xm-float{0%,100%{transform:translate(0,0)}50%{transform:translate(-4px,-6px)}}
+@keyframes xm-spin{to{transform:rotate(-360deg)}}
+@keyframes xm-wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-16deg)}}
+@keyframes xm-twinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+
+/* ══ gift cards page ════════════════════════════════════════════════════ */
+.gc-card{position:relative;aspect-ratio:3/2;background:#000;margin:0}
+.gc-card svg{width:100%;height:100%}
+.gc-buy{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+  gap:clamp(30px,4.5vw,64px);align-items:start}
+.gc-slot{background:var(--carbon);border:2px solid rgba(115,115,115,.5);
+  padding:clamp(24px,3.2vw,40px);min-height:240px}
+.gc-slot h3{font-family:var(--display);text-transform:uppercase;font-weight:400;
+  font-size:clamp(15px,1.7vw,20px);line-height:1.25;margin-bottom:14px}
+.gc-slot p{color:var(--dim);font-size:16px;max-width:52ch}
+.gc-slot .btn-row{margin-top:24px}
+.gc-alt{margin-top:18px;font-size:14.5px;color:var(--steel)}
+.gc-alt a{color:#CFCFCF;text-decoration:none;border-bottom:1px solid var(--line-hard)}
+.gc-alt a:hover{color:var(--orange);border-color:var(--orange)}
+.gc-facts{border-top:1px solid var(--line)}
+.gc-fact{display:grid;grid-template-columns:26px minmax(0,1fr);gap:16px;padding:18px 0;
+  border-bottom:1px solid var(--line);align-items:start}
+.gc-fact .ic{width:19px;height:19px;color:var(--orange);margin-top:4px}
+.gc-fact strong{display:block;font-weight:600;font-size:16.5px;margin-bottom:3px}
+.gc-fact span{color:var(--dim);font-size:15px}
+.point h3 a{text-decoration:none}
+.point h3 a:hover{color:var(--orange)}
+
+@media (max-width:1080px){
+  .xmas__grid,.gc-buy{grid-template-columns:1fr}
+  .xmas__scene{order:-1;max-width:640px}
+}
+@media (prefers-reduced-motion:reduce){
+  .xmas__snow,.xmas__scene .xm-team,.xmas__scene .xm-wheel,.xmas__scene .xm-wave,
+  .xmas__scene .xm-twinkle path{animation:none}
+}

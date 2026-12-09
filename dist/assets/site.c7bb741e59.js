@@ -243,6 +243,32 @@
     });
   }
 
+  /* ── enquire links: contact?package=<slug> preselects the matching option ──
+     Any <option data-slug="..."> in the form can be targeted, so pricing-page
+     Enquire buttons and the gift card page share one mechanism. An option's
+     data-hint, if it has one, replaces the message box placeholder.          */
+  if (form) {
+    var want = (location.search.match(/[?&]package=([a-z0-9-]+)/) || [])[1],
+        msgBox = document.getElementById('f-msg'),
+        defHint = msgBox ? msgBox.getAttribute('placeholder') : '',
+        sels = form.querySelectorAll('select');
+    var hint = function(){
+      if (!msgBox) return;
+      var h = '';
+      sels.forEach(function(sl){ var o = sl.options[sl.selectedIndex];
+        if (o && o.getAttribute('data-hint')) h = o.getAttribute('data-hint'); });
+      msgBox.setAttribute('placeholder', h || defHint);
+    };
+    sels.forEach(function(sl){
+      if (want) for (var i = 0; i < sl.options.length; i++) {
+        if (sl.options[i].getAttribute('data-slug') === want) { sl.selectedIndex = i; break; }
+      }
+      sl.addEventListener('change', hint);
+    });
+    form.addEventListener('reset', function(){ setTimeout(hint, 0); });
+    hint();
+  }
+
   /* ── current year ───────────────────────────────────────────── */
   var y = document.getElementById('yr'); if (y) y.textContent = new Date().getFullYear();
 })();
